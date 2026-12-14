@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Tugas PKL di Bisma Informatika</title>
+<style>
+:root{--navy:#020b4a;--navy2:#0a2a8a;--blue:#0b6bcb;--blue-d:#0a4d8c;--sky:#c6dff3;--bg:#f3f5f9;--text:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.5}
+img{max-width:100%;display:block}
+.slide{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;border-bottom:4px solid #fff}
+.top{flex:1.7;background:var(--bg) radial-gradient(ellipse at 20% 0%,#fff,transparent 60%);padding:clamp(24px,5vw,64px);position:relative}
+.band{flex:1;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 55%,var(--navy) 100%);color:#fff;padding:clamp(20px,4vw,48px) clamp(24px,5vw,64px);position:relative}
+h1,h2{color:var(--blue);font-weight:800;line-height:1.05;text-transform:uppercase;font-size:clamp(2rem,5vw,4rem)}
+.plate{background:var(--sky);color:var(--blue-d);text-align:center;padding:clamp(14px,2vw,28px);position:relative;z-index:1}
+.plate h2{color:var(--blue-d)}
+.corner{position:absolute;top:0;width:clamp(60px,9vw,130px);height:clamp(70px,10vw,140px);background:linear-gradient(135deg,#0a3fb0,#17a3ff);color:#fff;font-size:clamp(1.4rem,3vw,2.6rem);display:flex;align-items:center;justify-content:center}
+.corner.l{left:0}.corner.r{right:0}
+.logo-card{width:clamp(130px,20vw,250px);border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,10,80,.35)}
+.box{background:var(--sky);padding:16px 18px;font-size:.92rem}
+
+/* cover & thanks */
+.cover .top{border-bottom-right-radius:48px;margin-right:0;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,4vw,56px);align-items:center}
+.cover .brand{display:flex;align-items:center;gap:12px;grid-column:1/-1;font-size:.95rem}
+.cover .brand img{width:64px;border-radius:50%}
+.cover h1{font-size:clamp(2.4rem,7vw,5.5rem);color:var(--navy);grid-column:2}
+.cover .sub{font-weight:800;font-size:clamp(1rem,2vw,1.5rem);color:var(--navy);margin-top:12px}
+.cover .logo-card{grid-column:1;grid-row:2 / span 2;margin-bottom:calc(-1 * clamp(40px,8vw,110px));position:relative;z-index:2}
+.pill{background:linear-gradient(90deg,#0a5de0,#1aa6ff);color:#fff;border-radius:40px;padding:12px 28px;font-size:clamp(1rem,2vw,1.5rem);margin:0 0 0 0}
+.cover .band{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,4vw,56px);font-size:clamp(1rem,2vw,1.5rem);padding-bottom:70px}
+.cover .band div{grid-column:2}
+.checker{position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-conic-gradient(#c6dff3 0 25%,#0a2a8a 0 50%) 0 0/80px 80px}
+
+/* daftar isi */
+.toc .top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px;background-image:radial-gradient(#b9d3ee 3px,transparent 3px);background-size:22px 22px;background-position:left 30px top 90px;background-repeat:no-repeat}
+.toc .panel{background:var(--sky);padding:clamp(20px,3vw,40px);align-self:start}
+.toc ol{list-style:none;counter-reset:n}
+.toc li{counter-increment:n;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--blue-d);padding:5px 0;margin-bottom:8px;font-size:clamp(.95rem,1.6vw,1.3rem)}
+.toc li::before{content:counter(n);background:var(--blue-d);color:#fff;font-weight:700;width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex:none}
+.toc h2{align-self:center}
+
+/* latar belakang */
+.latar .top{display:grid;grid-template-columns:minmax(200px,1fr) 2.2fr;gap:clamp(20px,4vw,56px);align-items:start}
+.latar h2{grid-column:1/-1;text-align:center}
+.latar .photo{border-radius:28px;width:100%;aspect-ratio:1/1;object-fit:cover}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;text-align:center;font-weight:700}
+
+/* profil */
+.profil .top{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start}
+.profil h2{margin-bottom:16px}
+.profil .logo-card{justify-self:end;width:clamp(150px,24vw,300px)}
+.band ul{padding-left:20px;max-width:760px}.band li{margin-bottom:6px}
+
+/* visi misi */
+.visi .top{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}
+.visi h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:12px}
+.visi .logo-sq{background:#14305f;border-radius:0;padding:12px;justify-self:end;width:clamp(150px,22vw,280px)}
+.misi{background:var(--sky);padding:24px;max-width:640px;font-weight:700}
+.visi .band{display:flex;align-items:center}
+
+/* sejarah */
+.sejarah .top{padding-top:clamp(24px,5vw,64px)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:36px}
+.tl h3{background:var(--sky);color:var(--navy);display:inline-block;padding:6px 16px;font-size:1.05rem;position:relative;top:1px}
+.tl h3::before{content:"✱ ";color:var(--blue)}
+.tl p{border:1px solid var(--blue-d);background:#fff;padding:16px;font-size:.88rem;font-weight:700;text-align:center}
+
+/* bidang */
+.bidang .top{max-width:100%}
+.bidang p{max-width:620px;font-size:.95rem;font-weight:700;margin-top:18px}
+.bidang .band p{font-weight:400;color:#fff;max-width:620px;margin:0}
+
+/* tugas */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:36px}
+.cards h3{background:var(--sky);padding:10px 14px;font-size:1rem;font-weight:400;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cards h3::before{content:"✔";border:3px solid var(--blue);color:var(--blue);width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:1rem}
+.cards p{font-size:.9rem;text-transform:uppercase}
+
+/* alur */
+.alur .top p{text-align:center;max-width:900px;margin:30px auto 0;font-size:.85rem;text-transform:uppercase}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 70px;max-width:980px;margin:36px auto 0;list-style:none;position:relative;z-index:1}
+.flow li{background:var(--sky);text-align:center;padding:10px;font-size:.9rem;position:relative}
+.flow li::after{content:"→";position:absolute;right:-52px;top:50%;transform:translateY(-50%);color:var(--blue);font-size:2.2rem;line-height:1}
+.flow li:nth-child(3)::after{content:"↓";right:50%;top:auto;bottom:-34px;transform:translateX(50%)}
+.flow li:nth-child(n+4)::after{content:"←";right:auto;left:-52px}
+.flow li:nth-child(6)::after{display:none}
+.flow li:nth-child(4){order:6}.flow li:nth-child(5){order:5}.flow li:nth-child(6){order:4}
+.alur .flow li:nth-child(6)::after{display:none}
+
+/* dokumentasi */
+.dok .top{text-align:center;padding-top:clamp(24px,4vw,48px)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px);margin:32px auto 0;max-width:1100px}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#dde7f3}
+
+/* terima kasih */
+.thanks h1{font-size:clamp(2.4rem,7vw,5.5rem)}
+
+@media (max-width:760px){
+ .cover .top,.cover .band,.toc .top,.latar .top,.profil .top,.visi .top{grid-template-columns:1fr}
+ .cover .logo-card,.cover h1,.cover .band div{grid-column:1;grid-row:auto}
+ .cover .logo-card{margin-bottom:0}
+ .profil .logo-card,.visi .logo-sq{justify-self:start}
+ .boxes,.timeline,.cards,.gallery{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr;gap:34px}
+ .flow li{order:0!important}
+ .flow li::after,.flow li:nth-child(n+4)::after,.flow li:nth-child(3)::after{content:"↓";left:auto;right:50%;top:auto;bottom:-34px;transform:translateX(50%)}
+ .flow li:nth-child(6)::after{display:none}
+ .corner{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide cover" id="cover">
+  <div class="top">
+    <div class="brand"><img src="gambar/logo smk ti.jpg" alt="Logo SMK TI Bali Global Denpasar"><span>SMK TI bali global denpasar</span></div>
+    <img class="logo-card" src="gambar/logo bisma 2.jpg" alt="Logo Bisma Informatika">
+    <h1>Laporan<br>Tugas PKL</h1>
+    <p class="sub">DI BISMA INFORMATIKA</p>
+  </div>
+  <div class="band">
+    <span></span>
+    <div>
+      <p class="pill">✱ Penyusun:Adi Chandra eka putra</p>
+      <p style="margin-top:14px">Nama:Adi chandra eka putra<br>NISN : 7412<br>Tahun Pelajaran 2026</p>
+    </div>
+    <div class="checker"></div>
+  </div>
+</section>
+
+<!-- 2. DAFTAR ISI -->
+<section class="slide toc" id="daftar-isi">
+  <div class="top">
+    <h2>Daftar Isi</h2>
+    <div class="panel">
+      <ol>
+        <li>Latar belakang dan tujuan</li><li>Profil perusahaan</li><li>Bidang pekerjaan</li><li>Tugas dan tanggung jawab</li>
+        <li>Alur kerja</li><li>Dokumentasi kegiatan</li><li>Pencapaian</li><li>Saran dan kesimpulan</li>
+      </ol>
+    </div>
+  </div>
+  <div class="band"></div>
+</section>
+
+<!-- 3. LATAR BELAKANG -->
+<section class="slide latar" id="latar-belakang">
+  <div class="top">
+    <h2>Latar Belakang</h2>
+    <!-- GANTI FOTO: images/latar-belakang.jpg -->
+    <img class="photo" src="gambar/latar belakang.jpg" alt="Foto latar belakang">
+    <div>
+      <p>Bisma Informatika Indonesia adalah lembaga pendidikan, pelatihan, dan sertifikasi yang berdiri sejak tahun 1995 di Bali, Indonesia. Lembaga ini berfokus pada pengembangan keterampilan berbasis komunitas ICT (Information and Communication Technology), penguasaan komputer, bahasa Inggris, serta sertifikasi kompetensi.</p>
+      <div class="boxes">
+        <div class="box">Lahir di Bali dengan menyediakan Program Profesi Satu Tahun dan program kursus reguler, yang kini berkembang menjadi pusat pelatihan dan sertifikasi dengan lebih dari 100 program kursus.</div>
+        <div class="box">Konsep Edutainment: Menerapkan pendekatan Education and Entertainment dengan media interaktif agar proses belajar terasa menyenangkan dan memudahkan peserta menyerap perkembangan teknologi yang cepat.</div>
+      </div>
+    </div>
+  </div>
+  <div class="band"></div>
+</section>
+
+<!-- 4. PROFIL -->
+<section class="slide profil" id="profil">
+  <div class="top">
+    <div>
+      <h2>Profil<br>Perusahaan</h2>
+      <p>(terdaftar resmi sebagai LKP Bisma Informatika Indonesia) adalah lembaga pendidikan, pelatihan, dan sertifikasi berbasis Teknologi Informasi dan Komunikasi (TIK) yang berdiri sejak tahun 1995 di Bali. Berlokasi di Jl. Pandu No. 9, Sumerta Kelod, Denpasar Timur, Kota Denpasar, lembaga ini menyelenggarakan berbagai kursus, pelatihan profesi, serta sertifikasi kompetensi (termasuk sertifikasi BNSP dan sertifikasi internasional).</p>
+    </div>
+    <img class="logo-card" src="gambar/logo bisma 2.jpg" alt="Logo Bisma Informatika">
+  </div>
+  <div class="band">
+    <ul>
+      <li><b>Jenis Lembaga:</b> Lembaga Kursus dan Pelatihan (LKP) swasta jenjang DIKMAS (NPSN: K0560558)</li>
+      <li><b>Tahun Berdiri:</b> 1995 di Bali</li>
+      <li><b>Fokus Utama:</b> Pelatihan keterampilan komputer, bahasa Inggris, edutainment, pengembangan life skills, serta uji kompetensi dan sertifikasi.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. VISI & MISI -->
+<section class="slide visi" id="visi-misi">
+  <div class="top">
+    <div>
+      <h2>Visi</h2>
+      <p><b>Visi:</b> Menjadi institusi pendidikan yang menciptakan Trend Setter ICT sekaligus barometer bidang telematika dan multimedia di Indonesia</p>
+    </div>
+    <div class="logo-sq"><img src="gambar/logo bisma 2.jpg" alt="Logo Bisma Informatika"></div>
+  </div>
+  <div class="band">
+    <div class="misi" style="color:var(--navy)"><h2>Misi</h2><p style="margin-top:10px">Mencetak SDM unggul: Menghasilkan lulusan dengan kualitas personal (output) dan kualitas produk atau karya (outcome) yang terserap masyarakat, baik sebagai profesional maupun wirausahawan mandiri.</p></div>
+  </div>
+</section>
+
+<!-- 6. SEJARAH -->
+<section class="slide sejarah" id="sejarah">
+  <div class="top">
+    <span class="corner l">✱</span><span class="corner r">✱</span>
+    <div class="plate" style="margin:0 clamp(70px,10vw,150px)"><h2>Sejarah<br>Perusahaan</h2></div>
+    <div class="timeline">
+      <div class="tl"><h3>Tahun 2015</h3><p>Edukasi ke Sekolah &amp; Kampus. Memperluas peran sebagai agent of change dengan aktif mengadakan seminar, pameran teknologi, serta roadshow literasi digital (seperti materi Digital Marketing dan pengenalan dunia vokasi) ke berbagai SMK dan sekolah di Bali, seperti di Denpasar, Klungkung, hingga Badung.</p></div>
+      <div class="tl"><h3>Tahun 2020</h3><p>Penyelarasan Standar Kompetensi. Mulai mengintegrasikan skema uji kompetensi nasional dan administrasi sertifikasi terstruktur (termasuk pemetaan angkatan sertifikasi Desktop Office Training sejak 2016) untuk menyesuaikan lulusan dengan kebutuhan industri digital.</p></div>
+      <div class="tl"><h3>Tahun 2026</h3><p>Kurikulum Teknologi Terkini. Memperbarui lebih dari 80–100 program kursus reguler dan profesi untuk menjawab tren industri modern, mencakup UI/UX Design, Web &amp; Game Development, Senior Programmer, Jaringan (MikroTik), hingga Internet of Things (Arduino &amp; Elektronika Dasar), di samping pelatihan bisnis daring dan pariwisata.</p></div>
+    </div>
+  </div>
+  <div class="band"></div>
+</section>
+
+<!-- 7. BIDANG PEKERJAAN -->
+<section class="slide bidang" id="bidang-pekerjaan">
+  <div class="top">
+    <h2>Bidang<br>Pekerjaan</h2>
+    <p>Pada project ini, kelompok kami diberi tugas oleh pembina pkl di Bisma Informatika untuk mengembangkan website traveling marcapada dengan refresnsi dari web marcapada itu sendiri. Kelompok kami diberi kebebasan untuk mengembangkan website traveling sesuai versi kelompok kami, asal website yang kelompok kami buat tidak terlalu jauh berbeda dengan refrensi yang diberikan. Pengembangan yang kami buat hampir ke seluruh bagian dari refrensi mulai dari layout hingga ke fitur-fitur yang kelompok kami telah kembangkan.</p>
+  </div>
+  <div class="band">
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+  </div>
+</section>
+
+<!-- 8. TUGAS & TANGGUNG JAWAB -->
+<section class="slide" id="tugas">
+  <div class="top">
+    <span class="corner l">✱</span><span class="corner r">✱</span>
+    <div class="plate" style="margin:0 clamp(70px,10vw,150px)"><h2>Tugas dan<br>Tanggung Jawab</h2></div>
+    <div class="cards">
+      <div><h3>Tugas Pertama</h3><p>Pengembangan design dan website traveling marcapada,pada project ini kami di beri tugas oleh pembina pkl di Bisma Informatika untuk mengembangkan website traveling marcapada dengan refrensi dari web marcapada.</p></div>
+      <div><h3>Tugas Kedua</h3><p>Kelompok kami diberi kebebasan untuk mengembangkan website traveling sesuai versi kelompok kami asal website yang kelompok kami buat tidak terlalu jauh berbeda dengan refrensi yang diberikan.</p></div>
+      <div><h3>Tugas Ketiga</h3><p>Pemngembang yang kami buat hampir ke sulurahan bagian dari refensi mulai lay dari lay out hingga ke fitur-fitur yang kelompok kami telah kembangkan.</p></div>
+    </div>
+  </div>
+  <div class="band"></div>
+</section>
+
+<!-- 9. ALUR KERJA -->
+<section class="slide alur" id="alur-kerja">
+  <div class="top">
+    <span class="corner l">✱</span><span class="corner r">✱</span>
+    <div class="plate" style="margin:0 clamp(70px,10vw,150px)"><h2>Alur Kerja</h2></div>
+    <p>Fitur yang kelompok kami kembangkan diantara lain dibagian lay out about,footer dan home serta-serta fitur-fitur lainnya lagi,tugas project ini dikerjakan oleh 5 orang yaitu saya Adi sebagai backup design,Kresna sebagai UI&amp;UX design, Lionel dan Eka sebagi prsototype dan UI&amp;UX designer,Ferdy sebagai developer.</p>
+    <ol class="flow">
+      <li>Menerima Tugas</li><li>Memahami Instruksi</li><li>Menyiapkan Peralatan</li>
+      <li>Melaksanakan Pekerjaan</li><li>Memeriksa Hasil</li><li>Menyerahkan Hasil</li>
+    </ol>
+  </div>
+  <div class="band"></div>
+</section>
+
+<!-- 10. DOKUMENTASI -->
+<section class="slide dok" id="dokumentasi">
+  <div class="top">
+    <h2>Dokumentasi</h2>
+    <!-- GANTI FOTO: images/dokumentasi-1.jpg, dokumentasi-2.jpg, dokumentasi-3.jpg -->
+    <div class="gallery">
+      <img src="gambar/kegiatan satu.png" alt="Dokumentasi kegiatan 1">
+      <img src="gambar/kegiatan 2.png" alt="Dokumentasi kegiatan 2">
+      <img src="gambar/kegiatan 3.png" alt="Dokumentasi kegiatan 3">
+    </div>
+  </div>
+  <div class="band"></div>
+</section>
+
+<!-- 11. TERIMA KASIH -->
+<section class="slide cover thanks" id="terima-kasih">
+  <div class="top">
+    <div class="brand"><img src="gambar/logo smk ti.jpg" alt="Logo SMK TI Bali Global Denpasar"><span>SMK TI global denpasar</span></div>
+    <img class="logo-card" src="gambar/logo bisma 2.jpg" alt="Logo Bisma Informatika">
+    <h1>Terima Kasih</h1>
+    <p class="sub" style="font-weight:400">DI BISMA INFORMATIKA</p>
+  </div>
+  <div class="band">
+    <span></span>
+    <div>
+      <p class="pill">✱ Penyusun:Adi chandra</p>
+      <p style="margin-top:14px">Nama:Adi Chandra eka putra<br>NIS: 7412<br>Tahun Pelajaran 2026</p>
+    </div>
+    <div class="checker"></div>
+  </div>
+</section>
+
+</body>
+</html>
